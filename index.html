@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b100e">
+<title>رُمـــح</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#0b100e;
+  --surface:#111a15;
+  --surface2:#17231b;
+  --surface3:#1c2a21;
+  --line:#26392d;
+  --green:#55d69a;
+  --green2:#2eaa72;
+  --gold:#c6a66a;
+  --text:#f2f5f1;
+  --muted:#89968d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%,#1d3928 0%,transparent 48%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Alexandria',system-ui,sans-serif;
+}
+button,a {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.45;cursor:wait}
+a {color:inherit;text-decoration:none}
+
+.topbar {
+  height:76px;
+  padding:0 clamp(16px,5vw,65px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff0c;
+  background:#0b100edb;
+  backdrop-filter:blur(18px);
+  position:relative;
+  z-index:5;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.brand-symbol {
+  width:43px;height:52px;
+  color:var(--green);
+  filter:drop-shadow(0 0 10px #55d69a30);
+}
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.contact {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 17px;
+  border:1px solid #426b50;
+  border-radius:12px;
+  background:#183324;
+  color:#8ce7b6;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+.contact:hover {
+  background:#214832;
+  border-color:var(--green);
+  transform:translateY(-2px);
+}
+.contact svg {width:16px;height:16px}
+
+main {
+  width:min(1160px,100%);
+  margin:auto;
+  padding:36px 22px 45px;
+}
+.intro {
+  text-align:center;
+  margin:8px auto 30px;
+}
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+.eyebrow:before,.eyebrow:after {
+  content:"";
+  width:22px;height:1px;
+  background:var(--green2);
+}
+.intro h1 {
+  margin:0;
+  font-size:clamp(23px,4vw,34px);
+  font-weight:800;
+  letter-spacing:-1px;
+}
+.intro p {
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+/* شاشة رفع الصورة */
+.screen {display:none}
+.screen.active {display:block}
+.upload-layout {
+  max-width:760px;
+  margin:0 auto;
+}
+.upload-card {
+  position:relative;
+  min-height:365px;
+  padding:35px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid #34503d;
+  border-radius:24px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 40%,#24443170,transparent 55%),
+    linear-gradient(145deg,#17251c,#101813);
+  box-shadow:0 25px 70px #0005,inset 0 1px #ffffff0a;
+}
+.upload-card:before {
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid #ffffff08;
+  border-radius:17px;
+  pointer-events:none;
+}
+.upload-icon {
+  width:82px;height:82px;
+  display:grid;
+  place-items:center;
+  border:1px solid #477b58;
+  border-radius:25px;
+  background:linear-gradient(145deg,#284b34,#172d20);
+  color:var(--green);
+  box-shadow:0 10px 35px #3fc98720;
+  margin-bottom:24px;
+}
+.upload-icon svg {width:37px;height:37px}
+.upload-card h2 {
+  margin:0;
+  font-size:19px;
+  font-weight:700;
+}
+.upload-card p {
+  margin:9px 0 24px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+.primary-btn {
+  border:0;
+  border-radius:12px;
+  padding:14px 30px;
+  min-width:190px;
+  background:linear-gradient(135deg,#70e5aa,#35bd7e);
+  color:#092116;
+  font-size:13px;
+  font-weight:900;
+  box-shadow:0 8px 24px #3fc98725;
+  transition:.2s;
+}
+.primary-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px #3fc98740;
+}
+#fileInput {display:none}
+.upload-note {
+  margin-top:19px;
+  color:#77867b;
+  font-size:10px;
+}
+
+/* مساحة التحرير */
+.editor-shell {
+  max-width:1000px;
+  margin:auto;
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  background:#101713;
+  box-shadow:0 25px 75px #0006;
+}
+.editor-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+  background:#131d17;
+  border-bottom:1px solid var(--line);
+}
+.editor-label {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  font-weight:700;
+}
+.live-dot {
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+.editor-hint {
+  color:var(--muted);
+  font-size:10px;
+}
+.viewer {
+  position:relative;
+  width:100%;
+  height:clamp(320px,58vw,590px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center,#17231b 0%,#0a0e0b 75%);
+}
+#preview {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.fullscreen-btn {
+  position:absolute;
+  top:14px;
+  left:14px;
+  width:43px;height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid #ffffff24;
+  border-radius:12px;
+  background:#111a15dd;
+  color:#fff;
+  backdrop-filter:blur(10px);
+  z-index:3;
+  transition:.2s;
+}
+.fullscreen-btn:hover {
+  color:var(--green);
+  border-color:var(--green);
+}
+.fullscreen-btn svg {width:20px;height:20px}
+.viewer.pseudo-fullscreen {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  padding:20px;
+  border:0;
+  border-radius:0;
+  background:#050806;
+}
+.viewer.pseudo-fullscreen #preview {
+  max-width:100%;
+  max-height:100%;
+}
+.viewer:fullscreen {
+  width:100vw;
+  height:100dvh;
+  max-height:100dvh;
+  padding:20px;
+  border:0;
+  border-radius:0;
+  background:#050806;
+}
+.viewer:fullscreen #preview {
+  max-width:100%;
+  max-height:100%;
+}
+
+/* لوحة الأدوات */
+.tools-panel {
+  padding:20px 22px 22px;
+  border-top:1px solid var(--line);
+  background:linear-gradient(145deg,#17231b,#111914);
+}
+.tools-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:17px;
+}
+.tools-heading strong {
+  font-size:13px;
+}
+.level-value {
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+}
+.range-wrap {
+  padding:0 3px;
+  margin-bottom:19px;
+}
+.percent-control {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:13px;
+  color:var(--muted);
+  font-size:11px;
+}
+.percent-input-wrap {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 9px;
+  border:1px solid #304237;
+  border-radius:9px;
+  background:#101914;
+  color:var(--green);
+}
+#blurPercent {
+  width:48px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--green);
+  font-size:14px;
+  font-weight:800;
+  text-align:center;
+  direction:ltr;
+}
+#blurPercent::-webkit-inner-spin-button,
+#blurPercent::-webkit-outer-spin-button {
+  opacity:1;
+}
+.blur-style-section {
+  margin-top:20px;
+}
+.blur-style-section > strong {
+  display:block;
+  margin-bottom:11px;
+  color:#dce8df;
+  font-size:12px;
+}
+.blur-style-options {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+}
+.blur-style {
+  min-height:43px;
+  padding:8px 5px;
+  border:1px solid #304237;
+  border-radius:10px;
+  background:#19251e;
+  color:#a9b6ac;
+  font-size:11px;
+  font-weight:600;
+  transition:.2s;
+}
+.blur-style.active {
+  border-color:var(--green);
+  background:linear-gradient(145deg,#244d35,#1a3525);
+  color:#a5f0c5;
+  box-shadow:inset 0 0 15px #55d69a0d;
+}
+@media(max-width:480px) {
+  .blur-style-options { gap:6px; }
+  .blur-style { font-size:10px; }
+}
+#blurRange {
+  width:100%;
+  height:5px;
+  margin:0;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+.stages {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:9px;
+}
+.stage {
+  min-height:56px;
+  border:1px solid #304237;
+  border-radius:11px;
+  background:#19251e;
+  color:#a9b6ac;
+  font-size:11px;
+  font-weight:600;
+  transition:.2s;
+}
+.stage:hover {
+  border-color:#5b9670;
+  color:#fff;
+}
+.stage.active {
+  background:linear-gradient(145deg,#244d35,#1a3525);
+  border-color:var(--green);
+  color:#a5f0c5;
+  box-shadow:inset 0 0 15px #55d69a0d;
+}
+.stage i {
+  display:block;
+  width:5px;height:5px;
+  border-radius:50%;
+  margin:0 auto 6px;
+  background:#607267;
+}
+.stage.active i {
+  background:var(--green);
+  box-shadow:0 0 8px var(--green);
+}
+.editor-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:20px;
+}
+.status {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+.export-btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:170px;
+  padding:14px 20px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#70e5aa,#35bd7e);
+  color:#092116;
+  font-size:12px;
+  font-weight:900;
+  box-shadow:0 7px 20px #3fc98720;
+}
+.export-btn svg {width:18px;height:18px}
+
+/* التذييل */
+footer {
+  border-top:1px solid #ffffff0c;
+  background:#0e1511;
+  padding:28px 20px calc(25px + env(safe-area-inset-bottom));
+}
+.footer-inner {
+  width:min(1000px,100%);
+  margin:auto;
+}
+.footer-ad {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:19px 22px;
+  border:1px solid #344c39;
+  border-radius:15px;
+  background:linear-gradient(110deg,#17271c,#111a14);
+}
+.footer-ad strong {
+  display:block;
+  color:#a9e9c0;
+  font-size:13px;
+  margin-bottom:5px;
+}
+.footer-ad p {
+  margin:0;
+  color:#98a69b;
+  font-size:10px;
+  line-height:2;
+}
+.footer-mark {
+  width:43px;height:48px;
+  flex:0 0 auto;
+  color:var(--gold);
+}
+.footer-rights {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-top:20px;
+  color:#718077;
+  font-size:10px;
+}
+.footer-rights b {
+  color:var(--green);
+  font-weight:800;
+}
+
+@media(max-width:600px) {
+  .topbar {height:67px;padding:0 14px}
+  .brand-symbol {width:36px;height:44px}
+.contact {padding:10px 11px;font-size:10px}
+  .contact svg {width:14px}
+  main {padding:24px 12px 30px}
+  .intro {margin:5px auto 22px}
+  .intro p {font-size:10px}
+  .upload-card {min-height:330px;border-radius:19px}
+  .editor-shell {border-radius:17px}
+  .editor-top {padding:12px}
+  .viewer {height:47dvh;min-height:250px;padding:10px}
+  .tools-panel {padding:17px 12px 19px}
+  .stages {gap:5px}
+  .stage {font-size:10px;min-height:52px;border-radius:9px}
+  .editor-bottom {align-items:stretch;flex-direction:column}
+  .export-btn {width:100%}
+  .status {text-align:center}
+  .footer-ad {padding:15px;gap:8px}
+  .footer-ad p {font-size:9px}
+  .footer-mark {width:34px}
+  .footer-rights {font-size:9px}
+}
+</style>
+
+<style>
+.rumh-fog-art {
+  position: relative;
+  width: min(100%, 390px);
+  height: 155px;
+  margin: 12px auto 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(25,180,112,.13), transparent 68%);
+}
+.rumh-fog-art::before,
+.rumh-fog-art::after {
+  content: "";
+  position: absolute;
+  inset: 15% 8%;
+  border-radius: 50%;
+  filter: blur(27px);
+  animation: rumh-mist 8s ease-in-out infinite alternate;
+}
+.rumh-fog-art::before {
+  background: linear-gradient(110deg, transparent 8%, rgba(35,190,125,.34), rgba(185,255,220,.17), transparent 90%);
+  transform: rotate(-12deg);
+}
+.rumh-fog-art::after {
+  background: linear-gradient(75deg, transparent, rgba(15,120,85,.42), rgba(100,235,170,.2), transparent);
+  animation-delay: -4s;
+  transform: rotate(14deg);
+}
+.fog-orb {
+  position: absolute;
+  display: block;
+  width: 105px;
+  height: 65px;
+  border-radius: 50%;
+  filter: blur(23px);
+  opacity: .65;
+  z-index: 1;
+  animation: rumh-drift 7s ease-in-out infinite alternate;
+}
+.fog-orb-one {
+  top: 20px; left: 12%;
+  background: rgba(35,210,135,.7);
+}
+.fog-orb-two {
+  right: 12%; bottom: 18px;
+  background: rgba(100,245,185,.55);
+  animation-delay: -3s;
+}
+.fog-orb-three {
+  width: 75px; height: 75px;
+  top: 35px; left: 43%;
+  background: rgba(190,255,220,.35);
+  animation-delay: -1.5s;
+}
+.fog-core {
+  position: absolute;
+  z-index: 2;
+  width: 42%;
+  height: 38%;
+  left: 29%;
+  top: 31%;
+  border-radius: 50%;
+  background: rgba(105,245,175,.16);
+  filter: blur(25px);
+  animation: rumh-pulse 4s ease-in-out infinite;
+}
+@keyframes rumh-mist {
+  from { transform: translateX(-13px) rotate(-12deg) scale(.92); opacity: .65; }
+  to { transform: translateX(13px) rotate(12deg) scale(1.12); opacity: 1; }
+}
+@keyframes rumh-drift {
+  from { transform: translate(0, 8px) scale(.85); }
+  to { transform: translate(24px, -9px) scale(1.2); }
+}
+@keyframes rumh-pulse {
+  0%,100% { transform: scale(.8); opacity: .45; }
+  50% { transform: scale(1.3); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rumh-fog-art::before, .rumh-fog-art::after,
+  .fog-orb, .fog-core { animation: none; }
+}
+</style>
+
+
+<style id="rumh-word-animation">
+.rumh-word-stage {
+  width: 100%;
+  min-height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.rumh-word {
+  display: inline-block;
+  position: relative;
+  color: #b9f7d5;
+  font-size: clamp(58px, 17vw, 92px);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  text-shadow: 0 0 16px rgba(36,220,140,.25);
+  animation: rumh-word-focus 5.5s ease-in-out infinite;
+  will-change: filter, opacity, transform;
+}
+@keyframes rumh-word-focus {
+  0%, 100% {
+    filter: blur(0px) contrast(1.2);
+    opacity: 1;
+    transform: scale(1);
+    text-shadow: 0 0 12px rgba(36,220,140,.22);
+  }
+  25% {
+    filter: blur(2px) contrast(1.05);
+    opacity: .88;
+    transform: scale(1.025);
+    text-shadow: 0 0 22px rgba(36,220,140,.3);
+  }
+  50% {
+    filter: blur(9px) contrast(1.5);
+    opacity: .48;
+    transform: scale(1.07);
+    text-shadow: 0 0 35px rgba(36,220,140,.5);
+  }
+  75% {
+    filter: blur(3px) contrast(1.1);
+    opacity: .82;
+    transform: scale(1.025);
+    text-shadow: 0 0 20px rgba(36,220,140,.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rumh-word { animation: none; }
+}
+</style>
+
+
+
+
+
+<style id="rumh-layout-fix">
+html, body {
+  min-height: 100%;
+  height: auto;
+  margin: 0;
+}
+
+body {
+  display: block;
+  min-height: 100dvh;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* الشريط العلوي وحده يبقى ثابتاً */
+.topbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+  background: #0b100e !important;
+  background-color: #0b100e !important;
+  opacity: 1 !important;
+  isolation: isolate;
+  border-bottom: 1px solid #26392d;
+  box-shadow: 0 5px 20px rgba(0,0,0,.28);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* التمرير للصفحة بصورة طبيعية */
+main {
+  min-height: 0;
+  overflow: visible;
+  flex: initial;
+}
+
+/* الإعلان والحقوق ضمن الصفحة وليسا ثابتين */
+footer {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto;
+  flex: initial;
+  width: 100%;
+}
+
+/* ملء الشاشة */
+.viewer.pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none;
+  min-height: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 0;
+  background: #080d0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer.pseudo-fullscreen canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+body.rumh-fullscreen {
+  overflow: hidden;
+}
+</style>
+
+
+<style id="rumh-brand-final-fix">
+.brand {
+  gap: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.brand-symbol {
+  width: 43px;
+  height: 53px;
+  display: block;
+  color: var(--green);
+  filter: drop-shadow(0 0 9px #55d69a45);
+}
+.footer-mark-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, color .2s ease, filter .2s ease;
+}
+.footer-mark-link:hover {
+  color: #8af0bd;
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 9px #55d69a65);
+}
+.footer-mark-link .footer-mark {
+  display: block;
+}
+@media(max-width:600px) {
+  .brand-symbol {
+    width: 37px;
+    height: 46px;
+  }
+}
+</style>
+
+
+<style id="rumh-processing-style">
+.processing-screen {
+  min-height: min(680px, 78vh);
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+}
+.processing-screen.active {
+  display: flex;
+}
+.processing-card {
+  width: min(100%, 430px);
+  min-height: 440px;
+  padding: 34px 25px;
+  border: 1px solid #293653;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 50% 0%, #202c50 0%, #151d37 42%, #10152b 100%);
+  box-shadow: 0 22px 65px #05091665, inset 0 1px #ffffff0b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f2f5f1;
+}
+.processing-logo {
+  width: 76px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  color: #55d69a;
+  border-radius: 22px;
+  background: #55d69a12;
+  border: 1px solid #55d69a35;
+  box-shadow: 0 0 35px #55d69a20;
+  animation: rumhGlow 2.2s ease-in-out infinite;
+}
+.processing-logo svg {
+  width: 48px;
+  height: 60px;
+}
+.processing-brand {
+  margin-top: 13px;
+  color: #55d69a;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.processing-card h2 {
+  margin: 27px 0 7px;
+  font-size: 21px;
+  color: #ffffff;
+}
+.processing-card > p {
+  margin: 0;
+  color: #aab4c5;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.processing-loader {
+  width: min(260px, 90%);
+  height: 5px;
+  margin: 25px 0 23px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #303a53;
+}
+.processing-loader span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: #55d69a;
+  box-shadow: 0 0 13px #55d69a;
+  animation: rumhLoading 1.35s ease-in-out infinite;
+}
+.processing-steps {
+  width: min(270px, 100%);
+  display: grid;
+  gap: 12px;
+  text-align: right;
+}
+.processing-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #7f8ba5;
+  font-size: 13px;
+  transition: color .25s ease;
+}
+.processing-step i {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border: 1px solid #64708a;
+  border-radius: 50%;
+  background: transparent;
+}
+.processing-step.done {
+  color: #55d69a;
+}
+.processing-step.done i {
+  border-color: #55d69a;
+  background: #55d69a;
+  box-shadow: 0 0 10px #55d69a75;
+}
+.processing-note {
+  margin-top: 26px;
+  color: #77839b;
+  font-size: 11px;
+}
+@keyframes rumhLoading {
+  0% { transform: translateX(190%); }
+  100% { transform: translateX(-290%); }
+}
+@keyframes rumhGlow {
+  0%, 100% { box-shadow: 0 0 22px #55d69a15; }
+  50% { box-shadow: 0 0 42px #55d69a45; }
+}
+@media(max-width:600px) {
+  .processing-card { min-height: 420px; padding: 28px 19px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#" aria-label="شعار الموقع">
+    <svg class="brand-symbol" viewBox="0 0 48 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 3L37 21L24 34L11 21L24 3Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M24 7L31 21L24 29L17 21L24 7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M24 34V54M17 43L24 49L31 43M18 55H30" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 11V28" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".65"/>
+    </svg>
+  </a>
+
+  <div class="top-actions">
+    <a class="contact" href="https://www.facebook.com/share/1bzY9uwxoE/" target="_blank" rel="noopener noreferrer">
+      تواصل مع المطور
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M7 17 17 7M7 7h10v10"/>
+      </svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="eyebrow">RUMH IMAGE STUDIO</div>
+    <div class="rumh-word-stage" aria-hidden="true">
+  <span class="rumh-word">رُمـــح</span>
+</div>
+    <p>عزل احترافي للشخص وتغبيش للخلفية بلمسة واحدة.</p>
+  </div>
+
+  <section id="uploadScreen" class="screen active">
+    <div class="upload-layout">
+      <div class="upload-card">
+        <div class="upload-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 15.5A3.5 3.5 0 0 1 11.5 12H17l3-4h8l3 4h5.5a3.5 3.5 0 0 1 3.5 3.5v20a3.5 3.5 0 0 1-3.5 3.5h-25A3.5 3.5 0 0 1 8 35.5z"/>
+            <circle cx="24" cy="25" r="8"/>
+            <circle cx="24" cy="25" r="3.5" fill="currentColor" fill-opacity=".13"/>
+            <path d="M37 8V3M34.5 5.5h5"/>
+            <path d="m8 5 1.5 3L13 9.5 9.5 11 8 14l-1.5-3L3 9.5 6.5 8z" fill="currentColor" fill-opacity=".16" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <h2>ابدأ بصورة جديدة</h2>
+        <p>اختار صورتك وخلي رُمـــح يتولى الباقي.</p>
+        <button class="primary-btn" id="selectImage">اختيار صورة من الجهاز</button>
+        <input id="fileInput" type="file" accept="image/*">
+        <span class="upload-note">يدعم الصور من جهازك مباشرةً</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="processingScreen" class="screen processing-screen" aria-live="polite">
+    <div class="processing-card">
+      <div class="processing-logo">
+        <svg viewBox="0 0 48 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 3L37 21L24 34L11 21L24 3Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M24 7L31 21L24 29L17 21L24 7Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M24 34V54M17 43L24 49L31 43M18 55H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="processing-brand">رُمـــح</div>
+      <h2 id="processingTitle">جاري تحليل الصورة</h2>
+      <p id="processingDescription">نجهّز الصورة ونحلّل محتواها بدقة...</p>
+      <div class="processing-loader"><span></span></div>
+      <div class="processing-steps">
+        <div class="processing-step" data-step="0"><i></i><span>قراءة الصورة الأصلية</span></div>
+        <div class="processing-step" data-step="1"><i></i><span>تجهيز تفاصيل الصورة</span></div>
+        <div class="processing-step" data-step="2"><i></i><span>تحليل الشخص والخلفية</span></div>
+        <div class="processing-step" data-step="3"><i></i><span>استخراج حدود الشخص</span></div>
+      </div>
+      <div class="processing-note">يرجى إبقاء الصفحة مفتوحة حتى اكتمال المعالجة</div>
+    </div>
+  </section>
+
+  <section id="editScreen" class="screen">
+    <div class="editor-shell">
+      <div class="editor-top">
+        <div class="editor-label">
+          <span class="live-dot"></span>
+          مساحة معاينة الصورة
+        </div>
+        <span class="editor-hint">تحكم بالنتيجة مباشرةً</span>
+      </div>
+
+      <div class="viewer" id="viewer">
+        <canvas id="preview"></canvas>
+        <button class="fullscreen-btn" id="fullscreenBtn" title="ملء الشاشة" aria-label="ملء الشاشة">
+          <svg id="fullscreenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="tools-panel">
+        <div class="tools-heading">
+          <strong>قوة تغبيش الخلفية</strong>
+          <span class="level-value" id="levelValue">متوسط</span>
+        </div>
+
+        <div class="range-wrap">
+          <input id="blurRange" type="range" min="0" max="100" value="45">
+          <div class="percent-control">
+            <label for="blurPercent">نسبة التغبيش</label>
+            <div class="percent-input-wrap">
+              <input id="blurPercent" type="number" min="0" max="100" value="45" inputmode="numeric">
+              <span>%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stages">
+          <button class="stage" data-value="0"><i></i>بدون</button>
+          <button class="stage" data-value="20"><i></i>خفيف</button>
+          <button class="stage active" data-value="45"><i></i>متوسط</button>
+          <button class="stage" data-value="72"><i></i>عالي</button>
+          <button class="stage" data-value="100"><i></i>أقصى حد</button>
+        </div>
+
+        <div class="blur-style-section">
+          <strong>نمط الضبابية</strong>
+          <div class="blur-style-options">
+            <button type="button" class="blur-style active" data-style="soft">ناعم</button>
+            <button type="button" class="blur-style" data-style="sunny">بوكيه شمسي</button>
+            <button type="button" class="blur-style" data-style="diamond">معيّن هندسي</button>
+          </div>
+        </div>
+
+        <div class="editor-bottom">
+          <span class="status" id="message">الصورة جاهزة للتحرير.</span>
+          <button class="export-btn" id="exportButton">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>
+            </svg>
+            تصدير الصورة
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-ad">
+      <div>
+        <strong>عندك فكرة وتريد تنفذها؟</strong>
+        <p>لطلب بناء واجهة أو موقع أو برنامج خاص بك، تواصل مع المطور من خلال الزر أعلاه.</p>
+      </div>
+      <a class="footer-mark-link"
+         href="https://www.facebook.com/share/1bzY9uwxoE/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="زيارة حساب المطور على فيسبوك">
+        <svg class="footer-mark" viewBox="0 0 40 52" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M20 2L31 17L20 29L9 17L20 2Z"/>
+        <path d="M20 29V48M14 48H26M20 36L13 29M20 36L27 29"/>
+      </svg>
+      </a>
+    </div>
+    <div class="footer-rights">
+      <span>رُمـــح علامة سنفور التجارية</span>
+      <span>جميع الحقوق محفوظة © <b>سنفور</b></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+const uploadScreen = $('uploadScreen');
+const editScreen = $('editScreen');
+const processingScreen = $('processingScreen');
+const fileInput = $('fileInput');
+const preview = $('preview');
+const slider = $('blurRange');
+const blurPercent = $('blurPercent');
+const levelValue = $('levelValue');
+const message = $('message');
+const exportButton = $('exportButton');
+const viewer = $('viewer');
+
+const previewSource = document.createElement('canvas');
+const previewMask = document.createElement('canvas');
+
+let originalImage = null;
+let originalSource = null;
+let segmenter = null;
+let blurLevel = 45;
+let blurStyle = 'soft';
+let busy = false;
+let exporting = false;
+let generation = 0;
+
+const stageNames = [
+  {value:0, name:'بدون'},
+  {value:20, name:'خفيف'},
+  {value:45, name:'متوسط'},
+  {value:72, name:'عالي'},
+  {value:100, name:'أقصى حد'}
+];
+
+function showScreen(screen) {
+  uploadScreen.classList.remove('active');
+  editScreen.classList.remove('active');
+  processingScreen.classList.remove('active');
+  screen.classList.add('active');
+
+  const main = document.querySelector('main');
+  if (main) main.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+function updateProcessingStage(step, title, description) {
+  $('processingTitle').textContent = title;
+  $('processingDescription').textContent = description;
+  document.querySelectorAll('.processing-step').forEach((item, index) => {
+    item.classList.toggle('done', index <= step);
+  });
+}
+
+function updateLevel(value) {
+  const numericValue = Number(value);
+  if (!Number.isFinite(numericValue)) return;
+
+  blurLevel = Math.round(Math.max(0, Math.min(100, numericValue)));
+  slider.value = blurLevel;
+  blurPercent.value = blurLevel;
+
+  const stage = stageNames.find(item => item.value === blurLevel);
+  levelValue.textContent = stage ? stage.name : blurLevel + '%';
+
+  document.querySelectorAll('.stage').forEach(button => {
+    button.classList.toggle(
+      'active',
+      Number(button.dataset.value) === blurLevel
+    );
+  });
+
+  if (originalImage) renderPreview();
+}
+
+function ensureSegmentation() {
+  if (segmenter) return Promise.resolve();
+
+  return new Promise((resolve, reject) => {
+    if (!window.SelfieSegmentation) {
+      reject(new Error('تعذر تحميل محرك عزل الشخص. تحقق من الإنترنت.'));
+      return;
+    }
+
+    try {
+      const instance = new SelfieSegmentation({
+        locateFile: file =>
+          'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/' + file
+      });
+
+      instance.setOptions({
+        modelSelection:0,
+        selfieMode:false
+      });
+
+      instance.onResults(results => {
+        const ctx = previewMask.getContext('2d');
+        ctx.clearRect(0, 0, previewMask.width, previewMask.height);
+        ctx.drawImage(
+          results.segmentationMask,
+          0, 0,
+          previewMask.width,
+          previewMask.height
+        );
+      });
+
+      segmenter = instance;
+      resolve();
+    } catch(error) {
+      reject(error);
+    }
+  });
+}
+
+function blurRadius(width, height, level) {
+  if (level <= 0) return 0;
+  return Math.max(
+    1,
+    Math.round(Math.min(42, Math.min(width, height) * 0.045 * level / 100))
+  );
+}
+
+function compose(source, mask, output, radius, style = blurStyle) {
+  const width = source.width;
+  const height = source.height;
+
+  output.width = width;
+  output.height = height;
+
+  const out = output.getContext('2d');
+  out.clearRect(0, 0, width, height);
+
+  if (radius <= 0) {
+    out.drawImage(source, 0, 0);
+    return;
+  }
+
+  let background;
+
+  if (style === 'soft') {
+    // الضبابية الطبيعية
+    const padding = Math.ceil(radius * 2.5) + 3;
+    const canvas = document.createElement('canvas');
+    canvas.width = width + padding * 2;
+    canvas.height = height + padding * 2;
+
+    const ctx = canvas.getContext('2d');
+    ctx.filter = `blur(${radius}px)`;
+    ctx.drawImage(source, padding, padding);
+    ctx.filter = 'none';
+
+    background = document.createElement('canvas');
+    background.width = width;
+    background.height = height;
+
+    background.getContext('2d').drawImage(
+      canvas, padding, padding, width, height,
+      0, 0, width, height
+    );
+
+  } else {
+    // محرك تشويش العدسة الدائري أو متعدد الأضلاع
+    const maxDimension = 420;
+    const scale = Math.min(1, maxDimension / Math.max(width, height));
+
+    const sw = Math.max(1, Math.round(width * scale));
+    const sh = Math.max(1, Math.round(height * scale));
+
+    const small = document.createElement('canvas');
+    small.width = sw;
+    small.height = sh;
+
+    const sc = small.getContext('2d', { willReadFrequently: true });
+    sc.drawImage(source, 0, 0, sw, sh);
+
+    const input = sc.getImageData(0, 0, sw, sh);
+    const src = input.data;
+    const result = sc.createImageData(sw, sh);
+    const dst = result.data;
+
+    const R = Math.max(2, Math.min(8, Math.round(radius * scale)));
+
+    // بناء نواة العدسة
+    const kernel = [];
+    let total = 0;
+    const sides = 7;
+
+    for (let dy = -R; dy <= R; dy++) {
+      for (let dx = -R; dx <= R; dx++) {
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const angle = Math.atan2(dy, dx);
+
+        let boundary = R;
+
+        if (style === 'diamond') {
+          const sector = Math.PI * 2 / sides;
+          const localAngle = (
+            ((angle + Math.PI / 2) % sector) + sector
+          ) % sector - sector / 2;
+
+          boundary = R * Math.cos(Math.PI / sides) /
+            Math.cos(localAngle);
+        }
+
+        if (distance > boundary) continue;
+
+        // تنعيم أطراف فتحة العدسة
+        const edge = Math.max(0, Math.min(1, boundary - distance));
+        const weight = edge < 0.8
+          ? edge * edge * (3 - 2 * edge) / 0.8
+          : 1;
+
+        if (weight <= 0) continue;
+
+        kernel.push({ dx, dy, weight });
+        total += weight;
+      }
+    }
+
+    for (const item of kernel) {
+      item.weight /= total;
+    }
+
+    // تطبيق نواة العدسة على الصورة المصغرة
+    for (let y = 0; y < sh; y++) {
+      for (let x = 0; x < sw; x++) {
+        let red = 0;
+        let green = 0;
+        let blue = 0;
+        let alpha = 0;
+
+        for (const k of kernel) {
+          const sx = Math.max(0, Math.min(sw - 1, x + k.dx));
+          const sy = Math.max(0, Math.min(sh - 1, y + k.dy));
+          const i = (sy * sw + sx) * 4;
+
+          red += src[i] * k.weight;
+          green += src[i + 1] * k.weight;
+          blue += src[i + 2] * k.weight;
+          alpha += src[i + 3] * k.weight;
+        }
+
+        const o = (y * sw + x) * 4;
+        dst[o] = red;
+        dst[o + 1] = green;
+        dst[o + 2] = blue;
+        dst[o + 3] = alpha;
+      }
+    }
+
+    sc.putImageData(result, 0, 0);
+
+    background = document.createElement('canvas');
+    background.width = width;
+    background.height = height;
+
+    const bc = background.getContext('2d');
+    bc.imageSmoothingEnabled = true;
+    bc.imageSmoothingQuality = 'high';
+    bc.drawImage(small, 0, 0, width, height);
+  }
+
+  // رسم الخلفية
+  out.drawImage(background, 0, 0);
+
+  // إعادة الشخص فوق الخلفية بقناع ناعم
+  const softMask = document.createElement('canvas');
+  softMask.width = width;
+  softMask.height = height;
+
+  const sm = softMask.getContext('2d');
+  sm.filter = 'blur(0.7px)';
+  sm.drawImage(mask, 0, 0, width, height);
+  sm.filter = 'none';
+
+  const foreground = document.createElement('canvas');
+  foreground.width = width;
+  foreground.height = height;
+
+  const fg = foreground.getContext('2d');
+  fg.drawImage(source, 0, 0);
+  fg.globalCompositeOperation = 'destination-in';
+  fg.drawImage(softMask, 0, 0);
+
+  out.drawImage(foreground, 0, 0);
+}
+function renderPreview() {
+  if (!originalImage || !previewMask.width) return;
+
+  const radius = blurRadius(
+    previewSource.width,
+    previewSource.height,
+    blurLevel
+  );
+
+  compose(previewSource, previewMask, preview, radius);
+}
+
+async function processImage(file) {
+  if (!file || busy || exporting) return;
+
+  if (!file.type || !file.type.startsWith('image/')) {
+    alert('الملف المختار ليس صورة.');
+    return;
+  }
+
+  busy = true;
+  showScreen(processingScreen);
+  updateProcessingStage(0, 'جاري قراءة الصورة', 'نفتح الصورة الأصلية ونحافظ على أبعادها...');
+  const request = ++generation;
+  let url = null;
+  message.textContent = 'جاري تحليل الصورة...';
+
+  try {
+    url = URL.createObjectURL(file);
+    const image = new Image();
+
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () =>
+        reject(new Error('تعذر فتح الصورة المختارة.'));
+      image.src = url;
+    });
+
+    if (request !== generation) return;
+
+    updateProcessingStage(1, 'جاري تجهيز الصورة', 'نجهّز نسخة التحليل مع الاحتفاظ بالصورة الأصلية كاملة الدقة...');
+    originalImage = image;
+
+    // الاحتفاظ بالصورة الأصلية كاملة الدقة
+    originalSource = document.createElement('canvas');
+    originalSource.width = image.naturalWidth;
+    originalSource.height = image.naturalHeight;
+
+    const originalContext = originalSource.getContext('2d');
+    if (!originalContext) throw new Error('تعذر تجهيز الصورة الأصلية.');
+
+    originalContext.drawImage(image, 0, 0);
+
+    // نسخة مصغرة للمعاينة والعزل فقط
+    const maxSize = 1600;
+    const scale = Math.min(
+      1,
+      maxSize / Math.max(image.naturalWidth, image.naturalHeight)
+    );
+
+    const width = Math.max(1, Math.round(image.naturalWidth * scale));
+    const height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+    previewSource.width = width;
+    previewSource.height = height;
+    previewMask.width = width;
+    previewMask.height = height;
+
+    previewSource.getContext('2d').drawImage(image, 0, 0, width, height);
+    updateProcessingStage(2, 'جاري تحليل الشخص والخلفية', 'يعمل محرك العزل على تمييز الشخص عن الخلفية...');
+
+    await ensureSegmentation();
+    if (request !== generation) return;
+
+    updateProcessingStage(3, 'جاري استخراج حدود الشخص', 'نجهّز قناع العزل حتى تظهر نتيجة المعاينة...');
+    await segmenter.send({image:previewSource});
+    if (request !== generation) return;
+
+    updateProcessingStage(3, 'اكتملت المعالجة', 'تم تجهيز قناع العزل. جارٍ فتح مساحة التعديل...');
+    updateLevel(45);
+    showScreen(editScreen);
+
+    message.textContent =
+      `تم تجهيز الصورة بدقة ${image.naturalWidth} × ${image.naturalHeight}.`;
+
+  } catch(error) {
+    console.error(error);
+    originalImage = null;
+    originalSource = null;
+    showScreen(uploadScreen);
+    alert(error.message || 'تعذر معالجة الصورة.');
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+    busy = false;
+  }
+}
+
+// اختيار صورة
+$('selectImage').addEventListener('click', () => {
+  if (!busy && !exporting) fileInput.click();
+});
+
+fileInput.addEventListener('change', event => {
+  const file = event.target.files && event.target.files[0];
+  if (file) processImage(file);
+  fileInput.value = '';
+});
+
+// مستويات البلور
+document.querySelectorAll('.stage').forEach(button => {
+  button.addEventListener('click', () => {
+    if (!busy && !exporting) updateLevel(button.dataset.value);
+  });
+});
+
+// السلايدر والنسبة الرقمية
+slider.addEventListener('input', () => {
+  if (!busy && !exporting) updateLevel(slider.value);
+});
+
+blurPercent.addEventListener('input', () => {
+  if (busy || exporting || blurPercent.value === '') return;
+  updateLevel(blurPercent.value);
+});
+
+blurPercent.addEventListener('change', () => {
+  if (busy || exporting) return;
+  updateLevel(blurPercent.value === '' ? blurLevel : blurPercent.value);
+});
+
+// اختيار نمط البلور
+document.querySelectorAll('.blur-style').forEach(button => {
+  button.addEventListener('click', () => {
+    if (busy || exporting) return;
+
+    blurStyle = button.dataset.style;
+    document.querySelectorAll('.blur-style').forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+
+    if (originalImage) renderPreview();
+  });
+});
+
+// ملء الشاشة
+function togglePseudoFullscreen() {
+  const active = viewer.classList.toggle('pseudo-fullscreen');
+  document.body.classList.toggle('rumh-fullscreen', active);
+}
+
+function exitPseudoFullscreen() {
+  viewer.classList.remove('pseudo-fullscreen');
+  document.body.classList.remove('rumh-fullscreen');
+}
+
+$('fullscreenBtn').addEventListener('click', async () => {
+  try {
+    if (viewer.classList.contains('pseudo-fullscreen')) {
+      exitPseudoFullscreen();
+      return;
+    }
+
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      return;
+    }
+
+    if (viewer.requestFullscreen) {
+      await viewer.requestFullscreen();
+    } else {
+      togglePseudoFullscreen();
+    }
+  } catch(error) {
+    togglePseudoFullscreen();
+  }
+});
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) exitPseudoFullscreen();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') exitPseudoFullscreen();
+});
+
+// رقم التصدير التالي
+function getNextExportNumber() {
+  const key = 'rumh_export_counter';
+  let current = 0;
+
+  try {
+    current = Number(localStorage.getItem(key) || 0);
+  } catch(error) {
+    throw new Error('تعذر الوصول إلى ذاكرة ترقيم الملفات في المتصفح.');
+  }
+
+  if (!Number.isSafeInteger(current) || current < 0) current = 0;
+  return current + 1;
+}
+
+function saveExportNumber(number) {
+  try {
+    localStorage.setItem('rumh_export_counter', String(number));
+  } catch(error) {
+    throw new Error('تعذر حفظ رقم التصدير في ذاكرة المتصفح.');
+  }
+}
+
+function canvasToBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob(blob => {
+        if (!blob) {
+          reject(new Error('تعذر إنشاء ملف الصورة. قد تكون أبعادها أكبر من قدرة الجهاز.'));
+          return;
+        }
+        resolve(blob);
+      }, 'image/png');
+    } catch(error) {
+      reject(error);
+    }
+  });
+}
+
+// تصدير الصورة بالأبعاد الأصلية
+exportButton.addEventListener('click', async () => {
+  if (!originalImage || !originalSource || exporting || busy) return;
+
+  exporting = true;
+  exportButton.disabled = true;
+  slider.disabled = true;
+  blurPercent.disabled = true;
+
+  document.querySelectorAll('.blur-style').forEach(button => {
+    button.disabled = true;
+  });
+
+  document.querySelectorAll('.stage').forEach(button => {
+    button.disabled = true;
+  });
+
+  message.textContent = 'جاري تجهيز الصورة الأصلية...';
+
+  let downloadUrl = null;
+
+  try {
+    const fullMask = document.createElement('canvas');
+    fullMask.width = originalSource.width;
+    fullMask.height = originalSource.height;
+
+    const maskContext = fullMask.getContext('2d');
+    if (!maskContext) throw new Error('تعذر تجهيز قناع العزل.');
+
+    maskContext.drawImage(
+      previewMask,
+      0, 0, previewMask.width, previewMask.height,
+      0, 0, fullMask.width, fullMask.height
+    );
+
+    const output = document.createElement('canvas');
+
+    // المحافظة على نسبة البلور بين المعاينة والتصدير
+    const previewRadius = blurRadius(
+      previewSource.width,
+      previewSource.height,
+      blurLevel
+    );
+
+    const scaleFactor = originalSource.width / previewSource.width;
+    const exportRadius = Math.max(
+      0,
+      Math.round(previewRadius * scaleFactor)
+    );
+
+    compose(originalSource, fullMask, output, exportRadius, blurStyle);
+
+    const blob = await canvasToBlob(output);
+    const number = getNextExportNumber();
+    const filename = `RUMH-${String(number).padStart(4, '0')}.png`;
+
+    downloadUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = filename;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // تحديث العداد بعد تجهيز أمر التنزيل
+    saveExportNumber(number);
+
+    message.textContent = `تم تجهيز الصورة: ${filename}`;
+
+    originalImage = null;
+    originalSource = null;
+    preview.width = 1;
+    preview.height = 1;
+    previewMask.width = 0;
+    previewMask.height = 0;
+
+    showScreen(uploadScreen);
+
+    alert(`تم تجهيز الصورة للتنزيل\n${filename}`);
+
+  } catch(error) {
+    console.error(error);
+    message.textContent = 'تعذر تصدير الصورة.';
+    alert(error.message || 'حدث خطأ أثناء التصدير.');
+  } finally {
+    if (downloadUrl) {
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 10000);
+    }
+
+    exporting = false;
+    exportButton.disabled = false;
+    slider.disabled = false;
+    blurPercent.disabled = false;
+
+    document.querySelectorAll('.blur-style').forEach(button => {
+      button.disabled = false;
+    });
+
+    document.querySelectorAll('.stage').forEach(button => {
+      button.disabled = false;
+    });
+  }
+});
+
+</script>
+</body>
+</html>
